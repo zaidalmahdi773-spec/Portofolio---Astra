@@ -1,0 +1,245 @@
+@import "tailwindcss";
+
+/*
+ * ── Design system: "Argent Nocturne" ───────────────────────────────
+ * Rich near-black surfaces, metallic silver accents, hairline borders,
+ * editorial type. Predominantly monochromatic, celestial atmosphere.
+ */
+
+@theme {
+  /* ── Black / metallic-silver palette ("Argent" system) ──
+     Legacy token names are kept so existing class utilities keep working;
+     every value is remapped to the new monochrome identity. */
+  --color-ink-950: #050607;            /* primary background */
+  --color-ink-900: #0a0c0f;            /* secondary background */
+  --color-ink-850: #111418;            /* elevated surfaces */
+  --color-ink-800: #171b20;            /* raised surfaces */
+  --color-ink-700: #23282e;            /* scrollbar / dark chrome */
+  --color-line: rgba(216, 220, 225, 0.13);      /* subtle borders */
+  --color-line-strong: rgba(216, 220, 225, 0.28); /* hover borders */
+  --color-fog-100: #f5f6f8;            /* bright silver — headings */
+  --color-fog-300: #d8dce1;            /* primary silver — body text */
+  --color-fog-400: #9299a3;            /* metallic gray */
+  --color-fog-500: #858c96;            /* muted text */
+  --color-fog-600: #6b727c;            /* faintest text */
+  --color-beam: #f5f6f8;               /* interactive accent = bright silver */
+  --color-beam-deep: #9299a3;          /* metallic gradient stop */
+  --color-violet: #d8dce1;             /* gradient partner for beam-deep */
+
+  --font-display: var(--font-space-grotesk), var(--font-arabic), sans-serif;
+  --font-body: var(--font-inter), var(--font-arabic), sans-serif;
+
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 24px 60px -32px rgba(0, 0, 0, 0.7);
+  --animate-marquee: marquee 26s linear infinite;
+  --animate-pulse-slow: pulse-slow 4s ease-in-out infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-ink-950);
+  color: var(--color-fog-100);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* Layered ambient background — fixed, cheap, no repaint on scroll. */
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(216, 220, 225, 0.045), transparent 60%),
+    radial-gradient(ellipse 70% 55% at 85% 110%, rgba(146, 153, 163, 0.05), transparent 65%),
+    var(--color-ink-950);
+}
+
+/* A faint engineering grid, visible only near the top of the page. */
+.grid-overlay {
+  background-image:
+    linear-gradient(var(--color-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%);
+  opacity: 0.5;
+}
+
+/* Fixed animated starfield — behind everything, never intercepts input. */
+.starfield-mount {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.starfield-mount.is-ready {
+  opacity: 1;
+}
+.starfield {
+  position: absolute;
+  inset: 0;
+}
+/* Dim it slightly so blocks and text keep clear contrast. */
+.starfield-veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 120% 90% at 50% 40%, transparent 40%, rgba(5, 6, 7, 0.55) 100%);
+}
+
+[dir="rtl"] .rtl\:flip {
+  transform: scaleX(-1);
+}
+
+/* Typography helpers */
+.display {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+}
+
+[dir="rtl"] .display {
+  letter-spacing: 0;
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+/* Polished metallic-silver text gradient */
+.text-gradient {
+  background: linear-gradient(
+    100deg,
+    #a6adb7 0%,
+    #f5f6f8 28%,
+    #ffffff 42%,
+    #9299a3 62%,
+    #e3e7ea 82%,
+    #b8bec7 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hairline {
+  border: 1px solid var(--color-line);
+}
+
+.surface {
+  background: linear-gradient(180deg, rgba(216, 220, 225, 0.05), rgba(216, 220, 225, 0.018));
+  border: 1px solid var(--color-line);
+}
+
+.surface-hover {
+  transition: border-color 0.3s ease, background-color 0.3s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.surface-hover:hover {
+  border-color: var(--color-line-strong);
+  background-color: rgba(216, 220, 225, 0.05);
+  box-shadow: 0 0 24px -12px rgba(216, 220, 225, 0.25);
+}
+
+/* Focus ring — keyboard visible */
+.focus-ring:focus-visible {
+  outline: 2px solid var(--color-beam);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: rgba(216, 220, 225, 0.28);
+  color: #f5f6f8;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--color-ink-950); }
+::-webkit-scrollbar-thumb {
+  background: var(--color-ink-700);
+  border-radius: 8px;
+  border: 2px solid var(--color-ink-950);
+}
+::-webkit-scrollbar-thumb:hover { background: #3a4048; }
+
+input, textarea, select, button {
+  font-family: inherit;
+}
+
+/* Form primitives (shared public + admin) */
+.field {
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-line);
+  background: rgba(5, 6, 10, 0.6);
+  padding: 0.6rem 0.85rem;
+  font-size: 0.9rem;
+  color: var(--color-fog-100);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field::placeholder { color: var(--color-fog-600); }
+
+.field:focus {
+  outline: none;
+  border-color: rgba(245, 246, 248, 0.5);
+  box-shadow: 0 0 0 3px rgba(216, 220, 225, 0.12);
+}
+
+.label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-fog-500);
+  margin-bottom: 0.35rem;
+}
+
+[dir="rtl"] .label {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.8rem;
+}
+
+/* Utility: hide native arrows in number inputs in admin */
+.no-spin::-webkit-inner-spin-button { display: none; }
+.no-spin::-webkit-outer-spin-button { display: none; }
+
+/* Page transition shell */
+.page-fade {
+  animation: pageFade 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pageFade {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

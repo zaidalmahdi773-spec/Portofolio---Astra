@@ -39,20 +39,18 @@ export default function Nav({
       }`}
     >
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:px-8">
-        <a href="#top" className="group flex items-center gap-2.5 focus-ring rounded">
-          {/* brand pill: same pill also opens admin (always visible) */}
-          <a
-            href="/admin"
-            className="group flex items-center gap-2.5 focus-ring rounded"
-            aria-label="لوحة التحكم"
-          >
-            <span className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-beam-deep to-violet text-sm font-bold text-ink-950">
-              {brand.slice(0, 2)}
-            </span>
-            <span className="font-display text-sm font-semibold tracking-wide text-fog-100 group-hover:text-white transition-colors">
-              {brand}
-            </span>
-          </a>
+        {/* brand pill: opens the admin dashboard */}
+        <a
+          href="/admin"
+          className="group flex items-center gap-2.5 focus-ring rounded"
+          aria-label="لوحة التحكم"
+        >
+          <span className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-beam-deep to-violet text-sm font-bold text-ink-950">
+            {brand.slice(0, 2)}
+          </span>
+          <span className="font-display text-sm font-semibold tracking-wide text-fog-100 group-hover:text-white transition-colors">
+            {brand}
+          </span>
         </a>
 
         <div className="hidden items-center gap-1 md:flex">

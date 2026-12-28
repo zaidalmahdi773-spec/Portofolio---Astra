@@ -1,24 +1,26 @@
-# Astra Portfolio
+# NEXT — استوديو هندسة إبداعية
 
-موقع بورتفوليو شخصي تفاعلي ثنائي اللغة (العربية / الإنجليزية) مبني بـ **Next.js 16** ويعمل على **Cloudflare Workers** عبر OpenNext، مع لوحة تحكم كاملة لإدارة المشاريع والإنجازات والإعدادات والرسائل.
+موقع استوديو تفاعلي ثنائي اللغة (العربية / الإنجليزية) مبني بـ **Next.js 16** ويعمل على **Cloudflare Workers** عبر OpenNext، مع لوحة تحكم كاملة لإدارة المحتوى.
+
+الموقع الرئيسي هو **رحلة المجموعة الشمسية التفاعلية**: مشهد ثلاثي الأبعاد (Three.js) يتنقّل الزائر فيه بين ست محطات — الانطلاق، أعمالنا (كواكب وأقمار تمثّل المشاريع)، ما نبنيه (الخدمات)، الفريق، المسار، وتواصل — مع ثقب أسود في نهاية الرحلة.
 
 ## المميزات
 
-- واجهة عربية (RTL) وإنجليزية (LTR) مع تبديل اللغة وحفظ التفضيل.
-- صفحة رئيسية بتأثيرات حركية وخلفية نجمية تفاعلية (Motion + Canvas).
-- استكشاف المشاريع مع تصفية وبحث وصفحة تفصيلية لكل مشروع.
-- خط زمني للإنجازات مع صور الشهادات وروابط التحقق.
-- نموذج تواصل يُخزَّن في قاعدة بيانات D1.
+- تجربة مجموعة شمسية ثلاثية الأبعاد مع تجوّل تفاعلي بين الكواكب والثقب الأسود.
+- واجهة عربية (RTL) وإنجليزية (LTR) مع تبديل فوري للغة وحفظ التفضيل في كوكي `locale`.
+- المشاريع المنشورة من لوحة التحكم تظهر كأقمار حول كوكب «أعمالنا»، ويمكن تبديل المشروع بالضغط على أي قمر أو من قائمة المشاريع.
+- بيانات التواصل (البريد، واتساب، GitHub) تُقرأ من إعدادات الموقع.
 - لوحة تحكم `/admin` لإدارة المشاريع والإنجازات والإعدادات والرسائل، مع رفع الصور إلى R2.
-- نقطة وصول عامة `/api/content` تُغذّي النسخة الثابتة المستقلة `index.html`.
-- تصميم متجاوب بالكامل.
+- نقطة وصول عامة `/api/content` تُغذّي التجربة الشمسية ببيانات D1.
+- نموذج تواصل يُخزَّن في قاعدة بيانات D1 عبر `/api/contact`.
 
 ## التقنيات
 
 | الطبقة | التقنية |
 | --- | --- |
 | الإطار | Next.js 16 (App Router), React 19, TypeScript |
-| التنسيق | Tailwind CSS v4, Motion |
+| المشهد ثلاثي الأبعاد | Three.js r128 (يُحمَّل من CDN) |
+| التنسيق | Tailwind CSS v4 (لوحة التحكم), CSS مخصّص (تجربة المجموعة الشمسية) |
 | الاستضافة | Cloudflare Workers عبر `@opennextjs/cloudflare` |
 | البيانات | Cloudflare D1 (SQLite) + R2 (الملفات) |
 | المصادقة | `@freebuff/auth` (تسجيل الدخول عبر Freebuff OIDC) |
@@ -45,14 +47,17 @@ Copy-Item .env.example .env # Windows PowerShell
 # 3. تهيئة قاعدة البيانات المحلية (D1) — مرة واحدة عند أول تشغيل
 npx wrangler d1 execute freebuff-next-db-local --local --config freebuff.wrangler.jsonc --file=migrations/0001_init.sql
 npx wrangler d1 execute freebuff-next-db-local --local --config freebuff.wrangler.jsonc --file=migrations/0002_seed_sample.sql
+npx wrangler d1 execute freebuff-next-db-local --local --config freebuff.wrangler.jsonc --file=migrations/0003_solar_seed.sql
 
 # 4. تشغيل خادم التطوير
 npm run dev
 ```
 
-افتح [http://localhost:8787](http://localhost:8787).
+افتح [http://localhost:8787](http://localhost:8787) — سيُحوَّل تلقائياً إلى `/ar` (أو `/en` حسب تفضيل اللغة المحفوظ).
 
-- الملف `migrations/0001_init.sql` ينشئ الجداول فقط، والملف `0002_seed_sample.sql` يضيف محتوى تجريبياً اختيارياً (يمكنك حذفه لاحقاً من لوحة التحكم).
+- `migrations/0001_init.sql` ينشئ الجداول.
+- `migrations/0002_seed_sample.sql` يضيف محتوى تجريبياً عاماً.
+- `migrations/0003_solar_seed.sql` يستبدل المحتوى التجريبي بمشاريع الاستوديو الأربعة وإعدادات «NEXT» المتناسقة مع تصميم المجموعة الشمسية (آمن للتشغيل المتكرر).
 - في وضع التطوير يعمل Wrangler محلياً بمحاكاة D1 و R2، وتُحفظ البيانات مؤقتاً داخل `.wrangler/` (غير مرفوع إلى Git).
 
 ## متغيرات البيئة
@@ -82,7 +87,7 @@ npx @freebuff/auth register --project <project> --name "Astra Portfolio" \
   --environment development --redirect-uri http://localhost:8787/auth/freebuff/callback
 ```
 
-## الأوامر
+## أوامر مفيدة
 
 | الأمر | الوظيفة |
 | --- | --- |
@@ -96,24 +101,36 @@ npx @freebuff/auth register --project <project> --name "Astra Portfolio" \
 ```text
 src/
   app/
-    [lang]/              # الصفحات العامة (ar / en) + صفحة المشروع
+    page.tsx             # تحويل الجذر / إلى لغة الزائر المحفوظة
+    [lang]/              # صفحة التجربة الشمسية (ar / en)
     admin/               # لوحة التحكم (مشاريع، إنجازات، رسائل، إعدادات)
     api/                 # contact, content, files, upload
     auth/freebuff/       # مسارات مصادقة Freebuff
-  components/            # مكونات الواجهة + مكونات لوحة التحكم
+  components/
+    solar/               # SolarJourney (واجهة التجربة) + solar.css
+    admin/               # مكونات لوحة التحكم
   lib/                   # D1 helpers، محتوى، i18n، مصادقة، ملفات
   proxy.ts               # Next 16 proxy: اللغة + جلسات المصادقة
-migrations/              # مخطط قاعدة البيانات D1 + بيانات تجريبية
+public/
+  solar-journey.js       # محرّك المشهد الشمسي (Three.js والتنقّل والمحتوى)
+  next-logo.png
+migrations/              # مخطط قاعدة البيانات D1 + البيانات التجريبية
 freebuff.wrangler.jsonc  # إعداد Wrangler المحلي (D1 / R2 / Durable Objects)
 freebuff.open-next.config.ts
-index.html               # نسخة ثابتة مستقلة تستهلك /api/content
 ```
+
+## كيف يرتبط المحتوى بالتصميم الشمسي
+
+- **أعمالنا**: كل مشروع منشور في `/admin/projects` يُعرض كقمر حول كوكب الأعمال؛ العنوان والوصف والتصنيف والرابط تُقرأ من `/api/content`.
+- **تواصل**: بريد التواصل وحسابات GitHub وواتساب تُقرأ من `/admin/settings`.
+- **اللغة**: التبديل بين `/ar` و `/en` يتم فورياً دون إعادة تحميل، ويُحفظ الاختيار في كوكي `locale`.
+- أي تعديل من لوحة التحكم يظهر في الزيارة التالية (طلب `/api/content` بدون تخزين مؤقت).
 
 ## النشر
 
 ### Freebuff Sites
 
-المشروع مُهيأ للنشر عبر Freebuff Sites؛ تقوم المنصة بتوليد إعدادات OpenNext/Wrangler وحقن متغيرات البيئة تلقائياً. أضف `ADMIN_REQUIRE_LOGIN=1` و `ADMIN_EMAIL` في إعدادات الموقع.
+المشروع مُهيأ للنشر عبر Freebuff Sites؛ تقوم المنصة بتوليد إعدادات OpenNext/Wrangler وحقن متغيرات البيئة تلقائياً. أضف `ADMIN_REQUIRE_LOGIN=1` و `ADMIN_EMAIL` في إعدادات الموقع، وطبّق ملفات الترحيل (بما فيها `0003_solar_seed.sql`) على قاعدة بيانات الإنتاج.
 
 ### Cloudflare Workers يدوياً
 
@@ -124,6 +141,7 @@ index.html               # نسخة ثابتة مستقلة تستهلك /api/co
 ```bash
 npx wrangler d1 execute <your-db-name> --remote --config freebuff.wrangler.jsonc --file=migrations/0001_init.sql
 npx wrangler d1 execute <your-db-name> --remote --config freebuff.wrangler.jsonc --file=migrations/0002_seed_sample.sql
+npx wrangler d1 execute <your-db-name> --remote --config freebuff.wrangler.jsonc --file=migrations/0003_solar_seed.sql
 ```
 
 4. اضبط المتغيرات `FREEBUFF_CLIENT_ID` و `APP_ORIGIN` و `ADMIN_REQUIRE_LOGIN=1` و `ADMIN_EMAIL` (كأسرار/متغيرات في Cloudflare أو عبر `wrangler secret`)، وسجّل نطاق الإنتاج في عميل Freebuff OIDC.
@@ -136,6 +154,7 @@ npx opennextjs-cloudflare deploy -c freebuff.wrangler.jsonc
 
 ## ملاحظات
 
+- المشهد ثلاثي الأبعاد يعتمد على Three.js r128 من CDN؛ بدون اتصال بالإنترنت تظهر واجهة الأقسام مع رسالة بأن المشهد غير متاح.
 - لوحة التحكم تسمح برفع الصور حتى 8MB وبأنواع محددة (PNG, JPEG, WebP, AVIF, GIF, SVG, PDF)، وتُخزَّن في R2 تحت `projects/` أو `achievements/` أو `profile/`.
 - الملفان `freebuff.wrangler.jsonc` و `freebuff.open-next.config.ts` مُولَّدان لبيئة Freebuff المحلية؛ راجعهما قبل النشر اليدوي.
 - مجلد `screenshots/` وملفات `.env` والملفات المؤقتة مستبعدة من Git عبر `.gitignore`.

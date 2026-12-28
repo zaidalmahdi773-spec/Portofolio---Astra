@@ -1,5 +1,11 @@
 import { headers } from "next/headers";
-import { Inter, Space_Grotesk, IBM_Plex_Sans_Arabic } from "next/font/google";
+import {
+  Inter,
+  Space_Grotesk,
+  IBM_Plex_Sans_Arabic,
+  Michroma,
+  Reem_Kufi,
+} from "next/font/google";
 import "./globals.css";
 import { DEFAULT_LOCALE, isLocale, dir as dirOf } from "@/lib/i18n";
 
@@ -15,6 +21,17 @@ const arabic = IBM_Plex_Sans_Arabic({
   variable: "--font-arabic",
   display: "swap",
 });
+const michroma = Michroma({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-michroma",
+  display: "swap",
+});
+const reemKufi = Reem_Kufi({
+  subsets: ["arabic", "latin"],
+  variable: "--font-reem-kufi",
+  display: "swap",
+});
 
 export default async function RootLayout({
   children,
@@ -28,7 +45,7 @@ export default async function RootLayout({
     <html
       lang={isLocale(locale) ? locale : "en"}
       dir={dir}
-      className={`${inter.variable} ${grotesk.variable} ${arabic.variable}`}
+      className={`${inter.variable} ${grotesk.variable} ${arabic.variable} ${michroma.variable} ${reemKufi.variable}`}
       suppressHydrationWarning
     >
       <body>

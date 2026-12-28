@@ -7,7 +7,7 @@ import {
 
 export const dynamic = "force-dynamic";
 
-/** Public read-only content feed for the standalone index.html site. */
+/** Public read-only content feed for the solar-journey experience. */
 const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, OPTIONS",
